@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA.AI — Cinematic Recommendation System</title>
+    <!-- Google Fonts: Cinzel for luxury headings, Plus Jakarta Sans for clean modern body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for luxury particles/waves -->
+    <canvas id="luxury-bg-canvas"></canvas>
+    
+    <!-- Grain overlay for tactile premium feel -->
+    <div class="grain-overlay"></div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-logo" id="brand-logo">
+                <span class="logo-text">AURA<span class="gold-dot">.</span>AI</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#recommender" class="nav-link">Engine</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#taste-space" class="nav-link">Taste Space</a>
+            </nav>
+            <div class="header-cta">
+                <a href="#recommender" class="btn btn-outline btn-sm">Launch Engine</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <div class="badge-container hero-badge-anim">
+                    <span class="gold-badge">✦ NEXT-GEN HYBRID RECOMMENDER</span>
+                </div>
+                <h1 class="hero-title hero-title-anim">
+                    Discover What <br>
+                    You'll <span class="gold-gradient">Love Next</span>
+                </h1>
+                <p class="hero-subtext hero-subtext-anim">
+                    An AI-powered hybrid recommendation engine leveraging advanced collaborative filtering and content-based semantic matching. Tailored precisely to your taste.
+                </p>
+                <div class="hero-actions hero-btn-anim">
+                    <a href="#recommender" class="btn btn-primary">
+                        Get My Recommendations <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-orbit">
+                    <div class="orbit-center">
+                        <i data-lucide="sparkles" class="icon-gold orbit-icon-center"></i>
+                    </div>
+                    <div class="orbit-ring ring-1"></div>
+                    <div class="orbit-ring ring-2"></div>
+                    <div class="orbit-ring ring-3"></div>
+                    <div class="floating-chip chip-1"><span>Movies</span></div>
+                    <div class="floating-chip chip-2"><span>Books</span></div>
+                    <div class="floating-chip chip-3"><span>Products</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PREFERENCE INPUT PANEL & RECOMMENDATION ENGINE -->
+        <section id="recommender" class="recommender-section">
+            <div class="section-header text-center">
+                <span class="section-subtitle">✦ THE CORE ENGINE</span>
+                <h2 class="section-title">Configure Your Taste Profile</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="recommender-container">
+                <!-- Preference Controls (Left Column / Panel) -->
+                <div class="preference-panel glass-card">
+                    <!-- Tab Switcher -->
+                    <div class="category-tabs">
+                        <button class="tab-btn active" data-category="movies">
+                            <i data-lucide="film" class="tab-icon"></i>
+                            <span>Movies</span>
+                        </button>
+                        <button class="tab-btn" data-category="books">
+                            <i data-lucide="book-open" class="tab-icon"></i>
+                            <span>Books</span>
+                        </button>
+                        <button class="tab-btn" data-category="products">
+                            <i data-lucide="shopping-bag" class="tab-icon"></i>
+                            <span>Products</span>
+                        </button>
+                    </div>
+
+                    <div class="panel-body">
+                        <!-- Step 1: Select Genres -->
+                        <div class="input-group">
+                            <label class="input-label">
+                                <span class="label-number">01</span> Select Genres & Styles
+                            </label>
+                            <p class="input-help">Choose one or more categories that align with your current mood.</p>
+                            <div class="chips-container" id="genres-chips">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Rating Weight Slider -->
+                        <div class="input-group">
+                            <div class="slider-header">
+                                <label class="input-label">
+                                    <span class="label-number">02</span> Genre Preference Intensity
+                                </label>
+                                <span class="slider-value" id="weight-value">7/10</span>
+                            </div>
+                            <p class="input-help">How strongly do you want these genres to impact your recommendations?</p>
+                            <div class="slider-wrapper">
+                                <input type="range" id="preference-weight" min="1" max="10" value="7" class="custom-slider">
+                                <div class="slider-ticks">
+                                    <span>Weak</span>
+                                    <span>Moderate</span>
+                                    <span>Intense</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Favorite Item Input -->
+                        <div class="input-group">
+                            <label class="input-label" for="fav-item-input">
+                                <span class="label-number">03</span> Reference Anchor (Optional)
+                            </label>
+                            <p class="input-help">Type a specific item you love. We'll extract its features for content filtering.</p>
+                            <div class="search-input-wrapper">
+                                <i data-lucide="search" class="search-icon"></i>
+                                <input type="text" id="fav-item-input" placeholder="e.g. Inception, Dune, Atomic Habits..." autocomplete="off">
+                                <div class="autocomplete-dropdown" id="autocomplete-list"></div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button id="find-recommendations-btn" class="btn btn-primary btn-full">
+                            <span>Analyze & Recommend</span>
+                            <i data-lucide="cpu" class="btn-icon"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recommendation Results Display (Right Column / Panel) -->
+                <div class="results-panel">
+                    <!-- Filter and Sort Bar (Dynamic) -->
+                    <div class="results-header-bar glass-card">
+                        <div class="results-info">
+                            <i data-lucide="sliders-horizontal" class="info-icon"></i>
+                            <span id="results-count-text">Top Picks for You</span>
+                        </div>
+                        <div class="filter-controls">
+                            <span class="sort-label">Sort:</span>
+                            <div class="select-wrapper">
+                                <select id="sort-filter" class="custom-select">
+                                    <option value="match">Match Score</option>
+                                    <option value="rating">Popularity/Rating</option>
+                                    <option value="alphabetical">Title (A-Z)</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="select-chevron"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Layout for Cards -->
+                    <div class="recommendations-grid" id="recommendations-container">
+                        <!-- Loaded dynamically. Default/Initial layout state matches movies or displays placeholder -->
+                        <div class="no-results-placeholder">
+                            <div class="placeholder-icon-container">
+                                <i data-lucide="sparkles" class="placeholder-icon"></i>
+                            </div>
+                            <h3>Awaiting Your Selections</h3>
+                            <p>Configure your taste profile in the left panel and click "Analyze & Recommend" to launch the hybrid engine.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SIMILAR USERS SECTION (Collaborative Filtering Visual) -->
+        <section id="taste-space" class="taste-space-section">
+            <div class="section-header text-center">
+                <span class="section-subtitle">✦ COLLABORATIVE FILTERING</span>
+                <h2 class="section-title">Mapping the Taste Space</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="taste-space-container glass-card">
+                <div class="taste-space-sidebar">
+                    <div class="sidebar-header">
+                        <div class="cf-badge">k-NN Mapping</div>
+                        <h3>Taste Neighbors</h3>
+                        <p class="sidebar-description">
+                            By measuring distance in taste vectors, the AI identifies users whose historical ratings align with yours. 
+                            Hover over coordinate nodes in the map to see who they are and what they recommend.
+                        </p>
+                    </div>
+                    
+                    <!-- Selected Neighbor Panel (Updated dynamically) -->
+                    <div class="neighbor-details-card" id="neighbor-details-panel">
+                        <div class="neighbor-details-placeholder">
+                            <i data-lucide="users" class="large-icon"></i>
+                            <p>Hover or click on a cluster node to analyze similar user profiles</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cf-stats-footer">
+                        <span class="stats-label">Collaborative Matrix Size:</span>
+                        <span class="stats-value">1,240 Users Matching Profile</span>
+                    </div>
+                </div>
+
+                <!-- SVG Bubble Cluster Visualizer -->
+                <div class="taste-space-visualizer" id="bubble-chart-container">
+                    <!-- Dynamic interactive SVG bubble chart will be rendered here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HOW IT WORKS SECTION -->
+        <section id="how-it-works" class="how-it-works-section">
+            <div class="section-header text-center">
+                <span class="section-subtitle">✦ ARCHITECTURE</span>
+                <h2 class="section-title">How the Engine Operates</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="steps-flow-container">
+                <div class="step-card-connector-line"></div>
+                
+                <!-- Step 1 -->
+                <div class="step-card glass-card">
+                    <div class="step-badge">01</div>
+                    <div class="step-icon-wrapper">
+                        <i data-lucide="sliders" class="step-icon"></i>
+                    </div>
+                    <h3 class="step-title">Preference Mapping</h3>
+                    <p class="step-desc">Your selections are parsed into high-dimensional preference vectors representing genres, rating thresholds, and anchor items.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card glass-card">
+                    <div class="step-badge">02</div>
+                    <div class="step-icon-wrapper">
+                        <i data-lucide="git-merge" class="step-icon"></i>
+                    </div>
+                    <h3 class="step-title">Hybrid Analysis</h3>
+                    <p class="step-desc">Content-based filters measure TF-IDF and cosine similarity, while Collaborative filters identify nearest neighbors in rating matrices.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card glass-card">
+                    <div class="step-badge">03</div>
+                    <div class="step-icon-wrapper">
+                        <i data-lucide="award" class="step-icon"></i>
+                    </div>
+                    <h3 class="step-title">Ranked Synthesis</h3>
+                    <p class="step-desc">Scores from both techniques are normalized, weighted, and aggregated to generate the top matches along with explanatory reasoning.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-text">AURA<span class="gold-dot">.</span>AI</span>
+                <p>Advanced algorithmic recommendation discovery engine.</p>
+            </div>
+            <div class="footer-meta">
+                <span>Powered by AI · Built for Discovery</span>
+                <span>&copy; 2026 AURA.AI. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core App Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
